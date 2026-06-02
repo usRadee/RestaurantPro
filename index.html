@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RestaurantPro - Restaurant Management System</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            background:#f8f9fa;
+            color:#333;
+        }
+
+        html{
+            scroll-behavior:smooth;
+        }
+
+        /* Navigation */
+
+        nav{
+            position:fixed;
+            top:0;
+            width:100%;
+            background:white;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:18px 8%;
+            box-shadow:0 2px 15px rgba(0,0,0,0.1);
+            z-index:1000;
+        }
+
+        .logo{
+            font-size:28px;
+            font-weight:700;
+            color:#ff5722;
+        }
+
+        nav ul{
+            display:flex;
+            list-style:none;
+            gap:30px;
+        }
+
+        nav ul li a{
+            text-decoration:none;
+            color:#333;
+            font-weight:500;
+            transition:0.3s;
+        }
+
+        nav ul li a:hover{
+            color:#ff5722;
+        }
+
+        .btn{
+            background:#ff5722;
+            color:white;
+            padding:12px 25px;
+            border-radius:30px;
+            text-decoration:none;
+            font-weight:600;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            background:#e64a19;
+        }
+
+        /* Hero */
+
+        .hero{
+            height:100vh;
+            background:
+            linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+            url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80");
+            background-size:cover;
+            background-position:center;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            text-align:center;
+            color:white;
+            padding:0 10%;
+        }
+
+        .hero-content h1{
+            font-size:65px;
+            margin-bottom:20px;
+        }
+
+        .hero-content p{
+            font-size:20px;
+            max-width:800px;
+            margin:auto;
+            margin-bottom:30px;
+        }
+
+        .hero-buttons{
+            display:flex;
+            justify-content:center;
+            gap:20px;
+            flex-wrap:wrap;
+        }
+
+        .outline-btn{
+            border:2px solid white;
+            color:white;
+            padding:12px 25px;
+            border-radius:30px;
+            text-decoration:none;
+        }
+
+        /* Sections */
+
+        section{
+            padding:100px 8%;
+        }
+
+        .section-title{
+            text-align:center;
+            margin-bottom:60px;
+        }
+
+        .section-title h2{
+            font-size:40px;
+            color:#222;
+        }
+
+        .section-title p{
+            color:#666;
+            margin-top:10px;
+        }
+
+        /* Features */
+
+        .features{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+            gap:30px;
+        }
+
+        .feature-card{
+            background:white;
+            padding:35px;
+            border-radius:15px;
+            text-align:center;
+            box-shadow:0 5px 20px rgba(0,0,0,0.08);
+            transition:0.4s;
+        }
+
+        .feature-card:hover{
+            transform:translateY(-10px);
+        }
+
+        .feature-card img{
+            width:80px;
+            margin-bottom:20px;
+        }
+
+        .feature-card h3{
+            margin-bottom:15px;
+        }
+
+        /* Dashboard */
+
+        .dashboard{
+            display:flex;
+            align-items:center;
+            gap:50px;
+            flex-wrap:wrap;
+        }
+
+        .dashboard img{
+            width:100%;
+            max-width:650px;
+            border-radius:20px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .dashboard-content{
+            flex:1;
+        }
+
+        .dashboard-content h2{
+            font-size:42px;
+            margin-bottom:20px;
+        }
+
+        .dashboard-content p{
+            line-height:1.8;
+            color:#555;
+        }
+
+        /* Statistics */
+
+        .stats{
+            background:#ff5722;
+            color:white;
+        }
+
+        .stats-container{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+            gap:30px;
+            text-align:center;
+        }
+
+        .stat-box h2{
+            font-size:50px;
+        }
+
+        /* Services */
+
+        .services-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+            gap:30px;
+        }
+
+        .service{
+            background:white;
+            border-radius:20px;
+            overflow:hidden;
+            box-shadow:0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .service img{
+            width:100%;
+            height:250px;
+            object-fit:cover;
+        }
+
+        .service-content{
+            padding:25px;
+        }
+
+        /* Testimonials */
+
+        .testimonials{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+            gap:30px;
+        }
+
+        .testimonial{
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .testimonial img{
+            width:70px;
+            height:70px;
+            border-radius:50%;
+            margin-bottom:15px;
+        }
+
+        /* CTA */
+
+        .cta{
+            background:
+            linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),
+            url("https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1600&q=80");
+            background-size:cover;
+            background-position:center;
+            color:white;
+            text-align:center;
+        }
+
+        .cta h2{
+            font-size:50px;
+            margin-bottom:20px;
+        }
+
+        .cta p{
+            margin-bottom:30px;
+        }
+
+        footer{
+            background:#111;
+            color:white;
+            text-align:center;
+            padding:30px;
+        }
+
+        @media(max-width:768px){
+
+            .hero-content h1{
+                font-size:42px;
+            }
+
+            nav ul{
+                display:none;
+            }
+
+            .dashboard{
+                flex-direction:column;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">RestaurantPro</div>
+
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Features</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Testimonials</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+
+        <a href="#" class="btn">Get Started</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Smart Restaurant Management System</h1>
+            <p>
+                Manage orders, reservations, inventory, staff, billing,
+                analytics and customer experiences through one powerful
+                cloud-based restaurant management platform.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#" class="btn">Book Demo</a>
+                <a href="#" class="outline-btn">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <section>
+
+        <div class="section-title">
+            <h2>Powerful Features</h2>
+            <p>Everything you need to manage your restaurant efficiently.</p>
+        </div>
+
+        <div class="features">
+
+            <div class="feature-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png">
+                <h3>Order Management</h3>
+                <p>Track dine-in, takeaway and online orders in real time.</p>
+            </div>
+
+            <div class="feature-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/2921/2921822.png">
+                <h3>Inventory Control</h3>
+                <p>Monitor stock levels and automate purchase requests.</p>
+            </div>
+
+            <div class="feature-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+                <h3>Employee Management</h3>
+                <p>Manage staff schedules, payroll and performance.</p>
+            </div>
+
+            <div class="feature-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/1828/1828919.png">
+                <h3>Analytics Dashboard</h3>
+                <p>Gain insights with advanced sales and customer reports.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <div class="dashboard">
+
+            <img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?auto=format&fit=crop&w=1200&q=80">
+
+            <div class="dashboard-content">
+
+                <h2>Manage Your Entire Restaurant from One Dashboard</h2>
+
+                <p>
+                    Monitor sales performance, customer reservations,
+                    inventory updates, staff attendance, menu performance,
+                    and financial reports in a centralized dashboard.
+                    Designed for restaurant owners, managers, and staff.
+                </p>
+
+                <br>
+
+                <a href="#" class="btn">View Dashboard</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="stats">
+
+        <div class="stats-container">
+
+            <div class="stat-box">
+                <h2>500+</h2>
+                <p>Restaurants</p>
+            </div>
+
+            <div class="stat-box">
+                <h2>50K+</h2>
+                <p>Orders Processed</p>
+            </div>
+
+            <div class="stat-box">
+                <h2>98%</h2>
+                <p>Customer Satisfaction</p>
+            </div>
+
+            <div class="stat-box">
+                <h2>24/7</h2>
+                <p>System Availability</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <div class="section-title">
+            <h2>Management Modules</h2>
+        </div>
+
+        <div class="services-grid">
+
+            <div class="service">
+                <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1000&q=80">
+                <div class="service-content">
+                    <h3>Table Reservation</h3>
+                    <p>Manage reservations and customer bookings seamlessly.</p>
+                </div>
+            </div>
+
+            <div class="service">
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=80">
+                <div class="service-content">
+                    <h3>Kitchen Management</h3>
+                    <p>Track order preparation and kitchen workflow.</p>
+                </div>
+            </div>
+
+            <div class="service">
+                <img src="https://images.unsplash.com/photo-1556742393-d75f468bfcb0?auto=format&fit=crop&w=1000&q=80">
+                <div class="service-content">
+                    <h3>Billing & POS</h3>
+                    <p>Fast, secure and integrated payment processing.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <div class="section-title">
+            <h2>What Our Clients Say</h2>
+        </div>
+
+        <div class="testimonials">
+
+            <div class="testimonial">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg">
+                <h4>Michael James</h4>
+                <p>
+                    This system transformed our restaurant operations and increased efficiency significantly.
+                </p>
+            </div>
+
+            <div class="testimonial">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg">
+                <h4>Sarah Wilson</h4>
+                <p>
+                    Excellent reporting tools and inventory tracking features.
+                </p>
+            </div>
+
+            <div class="testimonial">
+                <img src="https://randomuser.me/api/portraits/men/62.jpg">
+                <h4>David Cooper</h4>
+                <p>
+                    One of the best restaurant management solutions available.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="cta">
+
+        <h2>Ready to Transform Your Restaurant?</h2>
+
+        <p>
+            Join hundreds of successful restaurants using RestaurantPro.
+        </p>
+
+        <a href="#" class="btn">Start Free Trial</a>
+
+    </section>
+
+    <footer>
+        <p>© 2026 RestaurantPro Restaurant Management System. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
